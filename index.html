@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BYO - Bring Your Own</title>
+
+  <style>
+    :root {
+      --green: #087f5b;
+      --dark: #064e3b;
+      --bg: #f3f6f5;
+      --white: #ffffff;
+      --text: #172b25;
+      --muted: #718078;
+      --border: #e1e9e5;
+      --red: #dc3545;
+      --orange: #d97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .brand span { color: #86efac; }
+
+    .header-small {
+      font-size: 12px;
+      opacity: .8;
+      margin-top: 4px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.035);
+    }
+
+    h2 { margin: 0 0 8px; font-size: 22px; }
+    h3 { margin: 0 0 16px; font-size: 17px; }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 17px 0 7px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      background: white;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--green);
+    }
+
+    button {
+      border: 0;
+      padding: 13px 18px;
+      border-radius: 9px;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #e7f3ed;
+      color: var(--dark);
+    }
+
+    button.danger { background: var(--red); }
+    button.warning { background: var(--orange); }
+
+    .full { width: 100%; margin-top: 22px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      flex: 1;
+      background: #e4ebe7;
+      color: var(--text);
+    }
+
+    .tabs button.active {
+      background: var(--green);
+      color: white;
+    }
+
+    .hidden { display: none !important; }
+
+    .notice {
+      padding: 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 15px;
+      background: #e9f5ef;
+      color: var(--dark);
+    }
+
+    .error {
+      background: #fff0f0;
+      color: #a3212c;
+    }
+
+    .success {
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    .success .symbol {
+      font-size: 55px;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: #f0f7f3;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 25px;
+      margin-top: 8px;
+      color: var(--dark);
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 700px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f0f7f3;
+      color: var(--dark);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .valid { background: #d9f5e5; color: #087443; }
+    .pending { background: #fff0cf; color: #9a5b00; }
+    .rejected { background: #ffe0e0; color: #a3212c; }
+
+    .photo-preview {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      margin-top: 12px;
+      border-radius: 10px;
+      background: #f0f0f0;
+    }
+
+    .camera-box {
+      background: #f0f7f3;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    .sticker-result {
+      background: #e9f5ef;
+      border: 1px dashed var(--green);
+      padding: 15px;
+      border-radius: 12px;
+      margin: 18px 0;
+    }
+
+    .sticker-result strong {
+      display: block;
+      font-size: 23px;
+      color: var(--dark);
+      margin-top: 8px;
+      letter-spacing: 2px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 25px;
+    }
+
+    @media(max-width: 600px) {
+      header { padding: 18px; }
+      .container { margin: 20px auto; }
+      .card { padding: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .stats { gap: 7px; }
+      .stat { padding: 12px 8px; }
+      .stat strong { font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="brand">BYO<span>.</span></div>
+    <div class="header-small">BRING YOUR OWN</div>
+  </div>
+  <div style="font-size:12px">Student Reporting System</div>
+</header>
+
+<main class="container">
+
+  <div class="tabs">
+    <button id="studentTab" class="active" onclick="showPage('student')">
+      Mahasiswa
+    </button>
+    <button id="adminTab" onclick="showPage('admin')">
+      Panitia
+    </button>
+  </div>
+
+  <!-- HALAMAN MAHASISWA -->
+
+  <section id="studentPage">
+
+    <div class="card" id="formCard">
+
+      <h2>Form Laporan BYO</h2>
+
+      <p class="muted">
+        Lengkapi data diri dan ambil foto bukti secara langsung
+        menggunakan kamera.
+      </p>
+
+      <form id="reportForm">
+
+        <div class="grid">
+
+          <div>
+            <label>NIM</label>
+            <input id="nim" required maxlength="30"
+              placeholder="Masukkan NIM">
+          </div>
+
+          <div>
+            <label>Nama Lengkap</label>
+            <input id="nama" required maxlength="100"
+              placeholder="Nama sesuai identitas">
+          </div>
+
+          <div>
+            <label>Program Studi</label>
+            <input id="prodi" required maxlength="100"
+              placeholder="Contoh: Teknik Lingkungan">
+          </div>
+
+          <div>
+            <label>Nomor WhatsApp</label>
+            <input id="wa" required maxlength="30"
+              type="tel" placeholder="08xxxxxxxxxx">
+          </div>
+
+        </div>
+
+        <label>Gerai</label>
+
+        <select id="gerai" required>
+          <option value="">Pilih gerai</option>
+          <option>Warung Podomoro</option>
+          <option>Kantin Ibu Nia</option>
+          <option>Warung Soto Lamongan</option>
+          <option>Warmindo Simprug</option>
+          <option>Dapur Bu Pin</option>
+          <option>Kedai Mie & Dimsum Kampus</option>
+        </select>
+
+        <!-- KODE STIKER OTOMATIS -->
+
+        <div class="notice">
+          <strong>Kode Stiker Otomatis</strong><br>
+          Kode unik akan dibuat oleh sistem setelah laporan berhasil dikirim.
+          Mahasiswa tidak perlu memasukkan kode secara manual.
+        </div>
+
+        <!-- KAMERA -->
+
+        <label>Foto Bukti Langsung</label>
+
+        <div class="camera-box">
+
+          <video id="kamera"
+            autoplay
+            playsinline
+            muted
+            style="width:100%;max-width:450px;border-radius:12px;background:#111;display:none;">
+          </video>
+
+          <canvas id="canvasFoto" style="display:none;"></canvas>
+
+          <button type="button" id="btnKamera" onclick="bukaKamera()">
+            BUKA KAMERA
+          </button>
+
+          <button type="button" id="btnFoto"
+            onclick="ambilFoto()" disabled>
+            AMBIL FOTO
+          </button>
+
+          <img id="previewFoto" class="photo-preview hidden">
+
+          <div id="cameraMessage" class="muted" style="margin-top:10px">
+            Foto wajib diambil langsung menggunakan kamera.
+            Upload dari galeri tidak disediakan.
+          </div>
+
+        </div>
+
+        <div class="notice">
+          Pastikan informasi yang dimasukkan benar sebelum
+          mengirim laporan.
+        </div>
+
+        <button id="submitBtn" class="full" type="submit">
+          Kirim Laporan
+        </button>
+
+        <div id="studentMessage"></div>
+
+      </form>
+    </div>
+
+    <!-- BERHASIL -->
+
+    <div class="card hidden" id="successCard">
+
+      <div class="success">
+
+        <div class="symbol">✓</div>
+
+        <h2>Laporan Berhasil Dikirim</h2>
+
+        <p class="muted">
+          Data laporan telah diterima oleh sistem BYO.
+        </p>
+
+        <div class="sticker-result">
+          KODE STIKER OTOMATIS LU
+          <strong id="generatedCode">-</strong>
+          <div class="muted">
+            Simpan kode ini sebagai bukti laporan.
+          </div>
+        </div>
+
+        <button onclick="resetForm()">
+          Buat Laporan Baru
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- CEK STATUS -->
+
+    <div class="card">
+
+      <h3>Periksa Status Laporan</h3>
+
+      <p class="muted">
+        Masukkan NIM untuk melihat status laporan.
+      </p>
+
+      <label>NIM</label>
+
+      <input id="checkNim" placeholder="Masukkan NIM">
+
+      <button class="full" onclick="checkStatus()">
+        Periksa Status
+      </button>
+
+      <div id="statusResult"></div>
+
+    </div>
+
+  </section>
+
+  <!-- HALAMAN PANITIA -->
+
+  <section id="adminPage" class="hidden">
+
+    <div class="card" id="loginCard">
+
+      <h2>Panel Panitia</h2>
+
+      <p class="muted">
+        Masukkan PIN administrator untuk mengakses data laporan.
+      </p>
+
+      <label>PIN Admin</label>
+
+      <input id="adminPin" type="password"
+        placeholder="Masukkan PIN administrator">
+
+      <button class="full" onclick="loginAdmin()" id="loginBtn">
+        Login Panitia
+      </button>
+
+      <div id="loginMessage"></div>
+
+    </div>
+
+    <div id="dashboard" class="hidden">
+
+      <div class="card">
+
+        <h2>Dashboard Panitia</h2>
+
+        <p class="muted">
+          Ringkasan laporan mahasiswa BYO.
+        </p>
+
+        <div class="stats">
+
+          <div class="stat">
+            <span>Total Laporan</span>
+            <strong id="totalCount">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>Valid</span>
+            <strong id="validCount">0</strong>
+          </div>
+
+          <div class="stat">
+            <span>Ditolak</span>
+            <strong id="rejectedCount">0</strong>
+          </div>
+
+        </div>
+
+        <button class="secondary" onclick="loadReports()">
+          ↻ Muat Ulang Data
+        </button>
+
+        <button class="secondary" id="exportBtn"
+          onclick="downloadExcel()">
+          EXPORT EXCEL (.XLSX)
+        </button>
+
+        <button class="danger" onclick="logoutAdmin()">
+          Logout
+        </button>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Daftar Laporan Mahasiswa</h3>
+
+        <label>Filter Status</label>
+
+        <select id="filterStatus" onchange="renderReports()">
+          <option value="">Semua Status</option>
+          <option>Valid</option>
+          <option>Pending</option>
+          <option>Ditolak</option>
+        </select>
+
+        <div class="table-wrap" style="margin-top:18px">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Mahasiswa</th>
+                <th>Gerai</th>
+                <th>Kode</th>
+                <th>Status</th>
+                <th>Foto</th>
+                <th>Ubah Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="reportTable">
+              <tr>
+                <td colspan="6">Belum ada data.</td>
+              </tr>
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div id="adminMessage"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  BYO - Bring Your Own | Student Reporting System
+</footer>
+
+<script>
+
+// ======================================================
+// VARIABEL UTAMA
+// ======================================================
+
+let adminPIN = '';
+let reports = [];
+
+let cameraStream = null;
+let fotoBase64 = '';
+
+
+// ======================================================
+// KONEKSI KE GOOGLE APPS SCRIPT
+// ======================================================
+
+function serverCall(functionName, args) {
+
+  return new Promise((resolve, reject) => {
+
+    const runner = google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(reject);
+
+    switch (functionName) {
+
+      case 'apiSubmit':
+        runner.apiSubmit(args[0]);
+        break;
+
+      case 'apiStatus':
+        runner.apiStatus(args[0]);
+        break;
+
+      case 'apiAuth':
+        runner.apiAuth(args[0]);
+        break;
+
+      case 'apiList':
+        runner.apiList(args[0]);
+        break;
+
+      case 'apiSetStatus':
+        runner.apiSetStatus(args[0], args[1], args[2]);
+        break;
+
+      case 'apiExportExcel':
+        runner.apiExportExcel(args[0]);
+        break;
+
+      default:
+        reject(new Error(
+          'Fungsi tidak ditemukan: ' + functionName
+        ));
+
+    }
+
+  });
+
+}
+
+
+// ======================================================
+// PESAN
+// ======================================================
+
+function showMessage(elementId, message, isError = false) {
+
+  const el = document.getElementById(elementId);
+
+  el.className = 'notice' + (isError ? ' error' : '');
+  el.textContent = message;
+
+}
+
+
+// ======================================================
+// NAVIGASI
+// ======================================================
+
+function showPage(page) {
+
+  document.getElementById('studentPage')
+    .classList.toggle('hidden', page !== 'student');
+
+  document.getElementById('adminPage')
+    .classList.toggle('hidden', page !== 'admin');
+
+  document.getElementById('studentTab')
+    .classList.toggle('active', page === 'student');
+
+  document.getElementById('adminTab')
+    .classList.toggle('active', page === 'admin');
+
+  if (page !== 'student') {
+    stopCamera();
+  }
+
+}
+
+
+// ======================================================
+// KAMERA
+// ======================================================
+
+async function bukaKamera() {
+
+  try {
+
+    stopCamera();
+
+    fotoBase64 = '';
+
+    const preview = document.getElementById('previewFoto');
+
+    preview.src = '';
+    preview.classList.add('hidden');
+
+    document.getElementById('cameraMessage').textContent =
+      'Arahkan kamera ke objek bukti, lalu tekan AMBIL FOTO.';
+
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+
+      throw new Error(
+        'Browser tidak mendukung kamera atau halaman belum menggunakan HTTPS.'
+      );
+
+    }
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+
+      audio: false,
+
+      video: {
+        facingMode: {
+          ideal: 'environment'
+        }
+      }
+
+    });
+
+    const video = document.getElementById('kamera');
+
+    video.srcObject = cameraStream;
+    video.style.display = 'block';
+
+    await video.play();
+
+    document.getElementById('btnFoto').disabled = false;
+
+    document.getElementById('btnKamera').textContent =
+      'BUKA ULANG KAMERA';
+
+  } catch (err) {
+
+    stopCamera();
+
+    showMessage(
+      'studentMessage',
+      err.message || 'Kamera tidak dapat dibuka. Periksa izin kamera browser.',
+      true
+    );
+
+  }
+
+}
+
+
+function ambilFoto() {
+
+  const video = document.getElementById('kamera');
+  const canvas = document.getElementById('canvasFoto');
+
+  if (!cameraStream || !video.videoWidth) {
+
+    showMessage(
+      'studentMessage',
+      'Aktifkan kamera terlebih dahulu.',
+      true
+    );
+
+    return;
+
+  }
+
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+
+  const context = canvas.getContext('2d');
+
+  context.drawImage(
+    video,
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  fotoBase64 = canvas.toDataURL(
+    'image/jpeg',
+    0.70
+  );
+
+  document.getElementById('previewFoto').src = fotoBase64;
+
+  document.getElementById('previewFoto')
+    .classList.remove('hidden');
+
+  stopCamera();
+
+  document.getElementById('cameraMessage').textContent =
+    'Foto berhasil diambil. Jika belum sesuai, buka kamera kembali.';
+
+  document.getElementById('btnFoto').disabled = true;
+
+  document.getElementById('btnKamera').textContent =
+    'AMBIL ULANG FOTO';
+
+  document.getElementById('studentMessage').textContent = '';
+
+}
+
+
+function stopCamera() {
+
+  if (cameraStream) {
+
+    cameraStream.getTracks().forEach(track => {
+      track.stop();
+    });
+
+    cameraStream = null;
+
+  }
+
+  const video = document.getElementById('kamera');
+
+  if (video) {
+    video.srcObject = null;
+    video.style.display = 'none';
+  }
+
+  const btnFoto = document.getElementById('btnFoto');
+
+  if (btnFoto) {
+    btnFoto.disabled = true;
+  }
+
+}
+
+
+// ======================================================
+// KIRIM LAPORAN MAHASISWA
+// ======================================================
+
+document.getElementById('reportForm')
+  .addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+
+    if (!fotoBase64) {
+
+      showMessage(
+        'studentMessage',
+        'Ambil foto langsung melalui kamera terlebih dahulu.',
+        true
+      );
+
+      return;
+
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Mengirim laporan...';
+
+    try {
+
+      const data = {
+
+        id: 'SUB-' +
+          Date.now().toString(36).toUpperCase() +
+          Math.random().toString(36).slice(2, 7).toUpperCase(),
+
+        nim: document.getElementById('nim').value.trim(),
+
+        nama: document.getElementById('nama').value.trim(),
+
+        prodi: document.getElementById('prodi').value.trim(),
+
+        wa: document.getElementById('wa').value.trim(),
+
+        gerai: document.getElementById('gerai').value,
+
+        // Tidak ada kode stiker manual.
+        // Backend menentukan kode secara otomatis.
+
+        fotoBase64: fotoBase64,
+
+        waktu: new Date().toLocaleString('id-ID'),
+
+        timestamp: Date.now()
+
+      };
+
+      const result = await serverCall(
+        'apiSubmit',
+        [data]
+      );
+
+      if (!result || !result.ok) {
+
+        const errors = {
+
+          invalid:
+            'Data laporan belum lengkap atau tidak valid.',
+
+          invalid_gerai:
+            'Gerai tidak terdaftar.',
+
+          no_codes_available:
+            'Stok kode stiker untuk gerai ini habis.',
+
+          duplicate_code:
+            'Kode stiker sudah digunakan.',
+
+          photo_required:
+            'Foto bukti wajib diambil.',
+
+          photo_too_large:
+            'Ukuran foto terlalu besar.',
+
+          photo_upload_failed:
+            'Foto gagal disimpan. Silakan coba lagi.'
+
+        };
+
+        throw new Error(
+          errors[result.error] ||
+          result.message ||
+          'Gagal mengirim laporan.'
+        );
+
+      }
+
+      // Tampilkan kode yang dibuat backend.
+      document.getElementById('generatedCode').textContent =
+        result.kodeStiker || 'Berhasil dibuat';
+
+      stopCamera();
+
+      document.getElementById('formCard')
+        .classList.add('hidden');
+
+      document.getElementById('successCard')
+        .classList.remove('hidden');
+
+    } catch(err) {
+
+      showMessage(
+        'studentMessage',
+        err.message || 'Terjadi kesalahan.',
+        true
+      );
+
+    } finally {
+
+      btn.disabled = false;
+      btn.textContent = 'Kirim Laporan';
+
+    }
+
+  });
+
+
+// ======================================================
+// CEK STATUS LAPORAN
+// ======================================================
+
+async function checkStatus() {
+
+  const nim = document.getElementById('checkNim')
+    .value.trim();
+
+  if (!nim) {
+
+    showMessage(
+      'statusResult',
+      'Masukkan NIM terlebih dahulu.',
+      true
+    );
+
+    return;
+
+  }
+
+  const box = document.getElementById('statusResult');
+
+  box.textContent = 'Memuat status...';
+
+  try {
+
+    const result = await serverCall(
+      'apiStatus',
+      [nim]
+    );
+
+    if (!result.ok) {
+      throw new Error('Gagal mengambil status.');
+    }
+
+    if (!result.items.length) {
+
+      showMessage(
+        'statusResult',
+        'Belum ada laporan untuk NIM ini.',
+        true
+      );
+
+      return;
+
+    }
+
+    box.innerHTML = '';
+
+    result.items.forEach(item => {
+
+      const row = document.createElement('div');
+
+      row.className = 'notice';
+      row.style.marginTop = '10px';
+
+      const id = document.createElement('strong');
+      id.textContent = item.id + ' ';
+
+      const status = document.createElement('span');
+      status.textContent = item.status;
+
+      row.append(id, status);
+
+      box.appendChild(row);
+
+    });
+
+  } catch(err) {
+
+    showMessage(
+      'statusResult',
+      err.message || 'Terjadi kesalahan.',
+      true
+    );
+
+  }
+
+}
+
+
+// ======================================================
+// RESET FORM
+// ======================================================
+
+function resetForm() {
+
+  stopCamera();
+
+  fotoBase64 = '';
+
+  document.getElementById('reportForm').reset();
+
+  document.getElementById('previewFoto').src = '';
+
+  document.getElementById('previewFoto')
+    .classList.add('hidden');
+
+  document.getElementById('btnKamera').textContent =
+    'BUKA KAMERA';
+
+  document.getElementById('cameraMessage').textContent =
+    'Foto wajib diambil langsung menggunakan kamera.';
+
+  document.getElementById('generatedCode').textContent = '-';
+
+  document.getElementById('formCard')
+    .classList.remove('hidden');
+
+  document.getElementById('successCard')
+    .classList.add('hidden');
+
+  document.getElementById('studentMessage').textContent = '';
+
+}
+
+
+// ======================================================
+// LOGIN PANITIA
+// ======================================================
+
+async function loginAdmin() {
+
+  const pin = document.getElementById('adminPin').value;
+
+  const btn = document.getElementById('loginBtn');
+
+  if (!pin) {
+
+    showMessage(
+      'loginMessage',
+      'Masukkan PIN admin.',
+      true
+    );
+
+    return;
+
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Memeriksa PIN...';
+
+  try {
+
+    const result = await serverCall(
+      'apiAuth',
+      [pin]
+    );
+
+    if (!result.ok) {
+      throw new Error('PIN salah atau akses ditolak.');
+    }
+
+    adminPIN = pin;
+
+    document.getElementById('loginCard')
+      .classList.add('hidden');
+
+    document.getElementById('dashboard')
+      .classList.remove('hidden');
+
+    await loadReports();
+
+  } catch(err) {
+
+    showMessage(
+      'loginMessage',
+      err.message || 'Login gagal.',
+      true
+    );
+
+  } finally {
+
+    btn.disabled = false;
+    btn.textContent = 'Login Panitia';
+
+  }
+
+}
+
+
+// ======================================================
+// AMBIL DATA LAPORAN
+// ======================================================
+
+async function loadReports() {
+
+  try {
+
+    const result = await serverCall(
+      'apiList',
+      [adminPIN]
+    );
+
+    if (!result.ok) {
+      throw new Error('Tidak dapat mengambil laporan.');
+    }
+
+    reports = result.items || [];
+
+    document.getElementById('totalCount').textContent =
+      reports.length;
+
+    document.getElementById('validCount').textContent =
+      reports.filter(x => x.status === 'Valid').length;
+
+    document.getElementById('rejectedCount').textContent =
+      reports.filter(x => x.status === 'Ditolak').length;
+
+    renderReports();
+
+  } catch(err) {
+
+    showMessage(
+      'adminMessage',
+      err.message || 'Gagal memuat data.',
+      true
+    );
+
+  }
+
+}
+
+
+// ======================================================
+// RENDER TABEL LAPORAN
+// ======================================================
+
+function renderReports() {
+
+  const tbody = document.getElementById('reportTable');
+
+  const filter = document.getElementById('filterStatus').value;
+
+  tbody.innerHTML = '';
+
+  const filtered = reports.filter(r =>
+    !filter || r.status === filter
+  );
+
+  if (!filtered.length) {
+
+    const tr = document.createElement('tr');
+
+    const td = document.createElement('td');
+
+    td.colSpan = 6;
+    td.textContent = 'Tidak ada laporan.';
+
+    tr.appendChild(td);
+
+    tbody.appendChild(tr);
+
+    return;
+
+  }
+
+  filtered.forEach(r => {
+
+    const tr = document.createElement('tr');
+
+    const student = document.createElement('td');
+
+    student.textContent = r.nama + ' (' + r.nim + ')';
+
+    tr.appendChild(student);
+
+
+    const outlet = document.createElement('td');
+
+    outlet.textContent = r.gerai;
+
+    tr.appendChild(outlet);
+
+
+    const code = document.createElement('td');
+
+    code.textContent = r.kodeStiker;
+
+    tr.appendChild(code);
+
+
+    const status = document.createElement('td');
+
+    const badge = document.createElement('span');
+
+    badge.className = 'status ' +
+      (r.status === 'Valid' ? 'valid' :
+      r.status === 'Pending' ? 'pending' : 'rejected');
+
+    badge.textContent = r.status;
+
+    status.appendChild(badge);
+
+    tr.appendChild(status);
+
+
+    const photo = document.createElement('td');
+
+    if (r.fotoId) {
+
+      const link = document.createElement('a');
+
+      link.href = 'https://drive.google.com/file/d/' +
+        encodeURIComponent(r.fotoId) + '/view';
+
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Lihat foto';
+
+      photo.appendChild(link);
+
+    } else {
+
+      photo.textContent = 'Tidak ada';
+
+    }
+
+    tr.appendChild(photo);
+
+
+    const action = document.createElement('td');
+
+    const select = document.createElement('select');
+
+    ['Valid', 'Pending', 'Ditolak'].forEach(s => {
+
+      const option = document.createElement('option');
+
+      option.value = s;
+      option.textContent = s;
+      option.selected = s === r.status;
+
+      select.appendChild(option);
+
+    });
+
+    select.addEventListener('change', () => {
+
+      updateStatus(r.id, select.value, select);
+
+    });
+
+    action.appendChild(select);
+
+    tr.appendChild(action);
+
+    tbody.appendChild(tr);
+
+  });
+
+}
+
+
+// ======================================================
+// UBAH STATUS LAPORAN
+// ======================================================
+
+async function updateStatus(id, status, control) {
+
+  control.disabled = true;
+
+  try {
+
+    const result = await serverCall(
+      'apiSetStatus',
+      [adminPIN, id, status]
+    );
+
+    if (!result.ok) {
+
+      throw new Error(
+        result.message || 'Gagal mengubah status.'
+      );
+
+    }
+
+    showMessage(
+      'adminMessage',
+      'Status laporan berhasil diperbarui.'
+    );
+
+    await loadReports();
+
+  } catch(err) {
+
+    showMessage(
+      'adminMessage',
+      err.message || 'Terjadi kesalahan.',
+      true
+    );
+
+    await loadReports();
+
+  } finally {
+
+    control.disabled = false;
+
+  }
+
+}
+
+
+// ======================================================
+// EXPORT EXCEL
+// ======================================================
+
+async function downloadExcel() {
+
+  const btn = document.getElementById('exportBtn');
+
+  btn.disabled = true;
+  btn.textContent = 'Membuat Excel...';
+
+  try {
+
+    const result = await serverCall(
+      'apiExportExcel',
+      [adminPIN]
+    );
+
+    if (!result || !result.ok) {
+
+      throw new Error(
+        result.message || 'Export Excel gagal.'
+      );
+
+    }
+
+    const binary = atob(result.base64);
+
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+
+      bytes[i] = binary.charCodeAt(i);
+
+    }
+
+    const blob = new Blob(
+      [bytes],
+      {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+
+    link.href = url;
+
+    link.download = result.filename || 'BYO_Data_Laporan.xlsx';
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+
+    showMessage(
+      'adminMessage',
+      'File Excel berhasil dibuat dan diunduh.'
+    );
+
+  } catch(err) {
+
+    showMessage(
+      'adminMessage',
+      err.message || 'Gagal mengunduh Excel.',
+      true
+    );
+
+  } finally {
+
+    btn.disabled = false;
+    btn.textContent = 'EXPORT EXCEL (.XLSX)';
+
+  }
+
+}
+
+
+// ======================================================
+// LOGOUT PANITIA
+// ======================================================
+
+function logoutAdmin() {
+
+  adminPIN = '';
+  reports = [];
+
+  document.getElementById('adminPin').value = '';
+
+  document.getElementById('dashboard')
+    .classList.add('hidden');
+
+  document.getElementById('loginCard')
+    .classList.remove('hidden');
+
+  document.getElementById('adminMessage').textContent = '';
+
+}
+
+</script>
+
+</body>
+</html>
